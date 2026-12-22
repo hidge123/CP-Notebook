@@ -12,6 +12,7 @@ FetchContent_MakeAvailable(googletest)
 add_executable(cp_tests
     test.cpp
     math/test_quick_power.cpp
+    math/test_linear_sieve.cpp
 )
 
 target_link_libraries(cp_tests
