@@ -11,6 +11,7 @@ FetchContent_MakeAvailable(googletest)
 
 add_executable(cp_tests
     test.cpp
+    math/test_quick_power.cpp
 )
 
 target_link_libraries(cp_tests
