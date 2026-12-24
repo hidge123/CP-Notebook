@@ -1,17 +1,22 @@
 #pragma once
 
+#include <cassert>
+
 
 inline long long quick_power_without_mod(long long base, long long power)
 {
+    assert(power >= 0);
+
     long long res = 1;
 
-    while (power)
+    while (power > 0)
     {
         if (power & 1)
             res *= base;
 
-        base *= base;
         power >>= 1;
+        if (power)
+            base *= base;
     }
 
     return res;    
@@ -19,15 +24,23 @@ inline long long quick_power_without_mod(long long base, long long power)
 
 inline long long quick_power_with_mod(long long base, long long power, long long mod)
 {
-    long long res = 1;
+    assert(power >= 0);
+    assert(mod > 0);
 
-    while (power)
+    base %= mod;
+    if (base < 0)
+        base += mod;
+
+    long long res = 1 % mod;
+
+    while (power > 0)
     {
         if (power & 1)
             res = res * base % mod;
 
-        base = base * base % mod;
         power >>= 1;
+        if (power)
+            base = base * base % mod;
     }
 
     return res;    
