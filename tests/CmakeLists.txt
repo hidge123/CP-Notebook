@@ -15,6 +15,7 @@ add_executable(cp_tests
     math/test_quick_power.cpp
     math/test_linear_sieve.cpp
     utils/test_popcount.cpp
+    datastruc/test_monotonic_queue.cpp
 )
 
 target_link_libraries(cp_tests
