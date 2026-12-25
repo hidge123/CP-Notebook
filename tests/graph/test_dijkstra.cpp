@@ -120,11 +120,11 @@ TEST(TestDijkstraFixture, test_matches_floyd)
         }
     }
 
+    auto expected = matrix;
+    floyd_ll(n + 1, expected);
+
     for (int start = 1; start <= n; ++start)
     {
-        auto expected = matrix;
-        floyd_ll(n + 1, expected);
-
         auto actual = dijkstra(n, start, adj);
         for (int v = 1; v <= n; ++v)
             EXPECT_EQ(actual[v], expected[start][v]) << "start = " << start << ", v = " << v;
